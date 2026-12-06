@@ -15,7 +15,7 @@ func _disable_plugin() -> void:
 
 func _enter_tree() -> void:
 	# Initialization of the plugin goes here.
-	var dock_scene = preload("res://addons/greed_exporter/greed_exporter_dock.tscn").instantiate()
+	var dock_scene = preload("greed_exporter_dock.tscn").instantiate()
 	dock = EditorDock.new()
 	dock_scene.plugin_node = self
 	dock.add_child(dock_scene)
@@ -33,7 +33,7 @@ func _exit_tree() -> void:
 	remove_dock(dock)
 	dock.queue_free()
 
-const BrickScript = preload("res://addons/greed_exporter/UrsinaBox3D.gd")
+const BrickScript = preload("UrsinaBox3D.gd")
 
 
 func import_bricks(py_path: String) -> void:
